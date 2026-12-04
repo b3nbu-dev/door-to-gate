@@ -142,7 +142,16 @@ body .sched button b{font-size:15px;white-space:nowrap}
 .loop{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px}
 @media (max-width:760px){.loop{grid-template-columns:minmax(0,1fr)}.loop>span{display:none}}
 .lrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;padding-bottom:58px}
-@media (max-width:760px){.lrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+.lrow{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:0}
+.lnode{min-height:0;gap:10px}
+.lnode:nth-of-type(-n+3)::after{content:"\2193";position:absolute;left:20px;bottom:-22px;font-size:17px;line-height:1;color:var(--ink)}
+.lrow .back{position:static;height:auto;border:0;border-radius:0;display:block}
+.lrow .back::after{display:none}
+.lrow .back span{position:static;transform:none;background:var(--ink);color:#fff;border-radius:999px;display:inline-block;padding:11px 18px;font-size:15px;line-height:1.3;white-space:normal}
+.lrow .back span::before{content:"\21BA\00a0\00a0"}
+.lrow .back span::after{content:", back to 1"}
+}
 .lnode{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;position:relative;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
 .lnode .n{font-size:13px;color:var(--blue)}
 .lnode p{font-family:var(--display);font-size:21px;line-height:1.12;letter-spacing:-0.02em}
