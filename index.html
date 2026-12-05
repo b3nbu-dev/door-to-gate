@@ -723,7 +723,9 @@ footer .credit{border-top:1px solid var(--line);padding-top:16px;margin-top:6px;
     if(timer){clearInterval(timer);timer=null}
     if(today){drawToday();if(!reduce)timer=setInterval(function(){cur=TODAY.map(function(s){return s.lo+Math.random()*(s.hi-s.lo)});drawToday()},1900)}else drawDtg();
   }
-  $$('.tseg button').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-v'))})});
+  $$('.tseg button').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-v'));toSolution()})});
+  /* After every toggle, bring the reader back to the top of 'The solution', clear of the sticky nav */
+  function toSolution(){var h=$('#trip .shead');if(!h)return;var nav=document.querySelector('.top');var off=(nav?nav.offsetHeight:0)+16;var y=h.getBoundingClientRect().top+window.pageYOffset-off;window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})}
   VQ.addEventListener('change',function(){buildTL();setMode(mode)});
 
   var CH=['The problem','The solution','The pilot'];
